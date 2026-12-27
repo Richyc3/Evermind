@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evermind — your second memory</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>🧠 Evermind</h1>
+    <p class="sub">Capture anything. Three agents share one memory.
+       Ask in plain words — answers cite their sources.</p>
+  </div>
+  <div class="badge" id="layer-badge">local memory · free</div>
+</header>
+
+<main>
+  <section class="card" id="capture-card">
+    <h2>Capture <span class="agent">capture agent</span></h2>
+    <textarea id="capture-text" rows="3"
+      placeholder="Dump it messy: a note, task, person, decision, link, idea… e.g. “Met Sam who does motion design, follow up tomorrow”"></textarea>
+    <div class="row">
+      <select id="capture-kind" aria-label="Memory kind">
+        <option value="">Auto-detect kind</option>
+        <option>note</option><option>task</option><option>person</option>
+        <option>decision</option><option>link</option><option>idea</option>
+      </select>
+      <input type="date" id="capture-due" aria-label="Due date (optional)">
+      <button id="capture-btn" class="primary">Remember this</button>
+    </div>
+    <p class="hint" id="capture-hint"></p>
+  </section>
+
+  <section class="card" id="ask-card">
+    <h2>Ask Evermind <span class="agent">planner agent</span></h2>
+    <div class="row">
+      <input id="ask-input" type="text"
+        placeholder="What did I decide about the launch price?">
+      <button id="ask-btn" class="primary">Ask</button>
+    </div>
+    <div class="chips" id="ask-chips"></div>
+    <div id="answer" class="answer" hidden></div>
+    <div id="sources"></div>
+  </section>
+
+  <section class="card" id="dashboard-card">
+    <h2>Token Efficiency <span class="agent">the proof</span></h2>
+    <p class="sub" id="dashboard-method"></p>
+    <div class="totals" id="dashboard-totals"></div>
+    <div id="dashboard-rows"></div>
+  </section>
+
+  <section class="card" id="today-card">
+    <h2>Today <span class="agent">follow-up agent</span></h2>
+    <div class="today-grid">
+      <div><h3>Due tasks</h3><ul id="today-tasks"></ul></div>
+      <div><h3>Open decisions</h3><ul id="today-decisions"></ul></div>
+      <div><h3>Follow-ups</h3><ul id="today-followups"></ul></div>
+    </div>
+  </section>
+
+  <section class="card" id="timeline-card">
+    <h2>Memory timeline</h2>
+    <div class="row">
+      <input id="search" type="search" placeholder="Search memories or tags…">
+      <select id="kind-filter" aria-label="Filter by kind">
+        <option value="">All kinds</option>
+        <option>note</option><option>task</option><option>person</option>
+        <option>decision</option><option>link</option><option>idea</option>
+      </select>
+      <button id="reset-btn" title="Restore the demo seed week">Reset demo data</button>
+    </div>
+    <div id="timeline"></div>
+  </section>
+
+  <section class="card" id="activity-card">
+    <h2>Shared-memory handoffs</h2>
+    <ul id="activity" class="activity"></ul>
+  </section>
+</main>
+
+<footer>Evermind Slice 1 · runs 100% locally · Meko context layer plugs in
+  behind the same interface in Slice 2 · no accounts, no payments.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
